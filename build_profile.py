@@ -17,10 +17,12 @@ from generator.profile_builder import (
     build_single_profile,
     render_multidevice_showcase,
 )
+from generator.site_builder import build_site_assets
 
 ROOT_DIR = Path(__file__).resolve().parent
 DIST_DIR = ROOT_DIR / "dist"
 ASSETS_DIR = ROOT_DIR / "assets"
+DOCS_DIR = ROOT_DIR / "docs"
 
 
 def create_release_bundles(built_paths: dict, out_dir: Path):
@@ -49,6 +51,7 @@ def main():
     parser.add_argument("--out-dir", type=Path, default=DIST_DIR, help="Output directory for .streamDeckProfile files")
     parser.add_argument("--no-previews", action="store_true", help="Skip generating assets/*.png preview sheets")
     parser.add_argument("--no-bundles", action="store_true", help="Skip creating dist/bundles/*.zip packs")
+    parser.add_argument("--no-site", action="store_true", help="Skip updating docs/data.json and docs/icons/ for GitHub Pages")
     args = parser.parse_args()
 
     apps = args.app or list(APPS.keys())
@@ -88,6 +91,10 @@ def main():
 
     if not args.no_bundles:
         create_release_bundles(built_by_os, args.out_dir)
+
+    if not args.no_site and apps == list(APPS.keys()) and devices == list(DEVICES.keys()):
+        data_path = build_site_assets(DOCS_DIR, icon_cache)
+        print(f"Updated interactive site data: {data_path.relative_to(ROOT_DIR)}")
 
     total = sum(len(v) for v in built_by_os.values())
     print(f"\nDone! Generated {total} profiles ({len(icon_cache)} unique custom icons).")

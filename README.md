@@ -1,10 +1,14 @@
 # Google Workspace — Elgato Stream Deck Profile Pack
 
-[![Build & Release](https://github.com/PRGROW/streamdeck-google-sheets-xl/actions/workflows/release.yml/badge.svg)](https://github.com/PRGROW/streamdeck-google-sheets-xl/actions/workflows/release.yml)
-[![Latest Release](https://img.shields.io/github/v/release/PRGROW/streamdeck-google-sheets-xl?color=22c55e)](https://github.com/PRGROW/streamdeck-google-sheets-xl/releases/latest)
+[![Build & Release](https://github.com/PRGROW/streamdeck-google-workspace/actions/workflows/release.yml/badge.svg)](https://github.com/PRGROW/streamdeck-google-workspace/actions/workflows/release.yml)
+[![Latest Release](https://img.shields.io/github/v/release/PRGROW/streamdeck-google-workspace?color=22c55e)](https://github.com/PRGROW/streamdeck-google-workspace/releases/latest)
+[![Interactive Preview](https://img.shields.io/badge/Interactive_Preview-GitHub_Pages-3b82f6)](https://prgrow.github.io/streamdeck-google-workspace/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A free, open-source **Google Workspace** profile suite for **Elgato Stream Deck** featuring **191 custom 144×144 dark-glass icons** across **4 apps**, **3 Stream Deck sizes**, and **both Windows & macOS** — plus a modular Python generator so you can customize any key, formula, snippet, or color and rebuild in seconds.
+
+> **[Try the Interactive Virtual Stream Deck Preview →](https://prgrow.github.io/streamdeck-google-workspace/)**
+> Click any button on the virtual XL, MK.2, or Mini deck to inspect Windows & macOS shortcuts and flip pages live before downloading.
 
 ## What's Included (24 Profiles)
 
@@ -17,7 +21,7 @@ A free, open-source **Google Workspace** profile suite for **Elgato Stream Deck*
 
 ## Quick Install
 
-1. Open the **[Latest Release](https://github.com/PRGROW/streamdeck-google-sheets-xl/releases/latest)**.
+1. Open the **[Latest Release](https://github.com/PRGROW/streamdeck-google-workspace/releases/latest)** or use the **[Interactive Preview](https://prgrow.github.io/streamdeck-google-workspace/)**.
 2. Either download a **full OS pack** (`Google-Workspace-StreamDeck-Windows.zip` or `Google-Workspace-StreamDeck-macOS.zip`) or pick any individual **`.streamDeckProfile`** file for your device (`XL`, `MK2`, or `Mini`) and OS (`Windows` or `macOS`).
 3. Double-click the `.streamDeckProfile` file (or go to **Stream Deck → Settings → Profiles → Import**) and confirm the prompt.
 4. **Gmail one-time setup:** Turn on Gmail shortcuts under **Gmail → Settings (⚙️) → See all settings → General → Keyboard shortcuts on → Save Changes**.

@@ -31,7 +31,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Build all Stream Deck profiles and OS bundles
-        run: python build_profile.py --no-previews
+        run: python build_profile.py --no-previews --no-site
 
       - name: Stage release assets
         shell: pwsh
