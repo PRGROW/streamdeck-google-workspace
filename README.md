@@ -31,6 +31,25 @@ A free, open-source **Google Workspace** profile suite for **Elgato Stream Deck*
 
 > **Requirements:** Elgato Stream Deck software **v7.3 or later** (XL `20GAT9901`, MK.2 / Classic `20GBA9901`, Plus `20GBD9901`, Neo `20GBJ9901`, or Mini `20GAI9901`). Zero third-party Stream Deck plugins required.
 
+## 1-Tap Workspace Hub Installer
+
+Because Stream Deck's native **Switch Profile** button references each machine's local profile UUIDs, this repository includes **`install_hub.py`** — a cross-platform tool (Windows & macOS, all 5 Stream Deck models) that scans your installed Google Workspace profiles, builds a custom **Workspace Hub** wired to your local UUIDs, and optionally adds a 1-tap **Hub** return key to every Google Workspace profile and your Default Profile (with automatic manifest backups in `hub_backups/`).
+
+```bash
+pip install -r requirements.txt
+
+# 1. Detect installed Google Workspace profiles, build your custom Hub, and open it in Stream Deck
+python install_hub.py --open
+
+# 2. After confirming the import in Stream Deck, wire 1-tap Hub return keys onto every Workspace profile
+python install_hub.py --wire-return --restart-streamdeck
+```
+
+**Handy flags:**
+- `--dry-run` — Preview detected profiles and planned changes without touching any files.
+- `--extra "StarDeck XL"` — Pin any extra installed Stream Deck profile onto your Hub's top row.
+- `--no-default` — Skip adding a Hub button to your `Default Profile`.
+
 ---
 
 ## Visual Previews
@@ -87,12 +106,14 @@ python -m unittest discover -s tests -v
 
 ### Project Layout
 - [`build_profile.py`](build_profile.py) — CLI entry point & OS ZIP bundler
+- [`install_hub.py`](install_hub.py) — Cross-platform 1-Tap Workspace Hub generator & return-key wirer
 - [`generator/apps.py`](generator/apps.py) — Declarative key catalogs & XL / MK.2 / Plus / Neo / Mini page layouts for all 7 Google Workspace apps
+- [`generator/hub_builder.py`](generator/hub_builder.py) — Local Stream Deck `ProfilesV3` scanner, Hub packager, and idempotent manifest wirer
 - [`generator/keycodes.py`](generator/keycodes.py) — Windows Win32 `VK_*` & macOS Carbon `kVK_*` hotkey encoder
 - [`generator/icons.py`](generator/icons.py) — 4× supersampled 144×144 dark-glass icon renderer
 - [`generator/profile_builder.py`](generator/profile_builder.py) — Stream Deck v3 `.streamDeckProfile` packager
 - [`generator/site_builder.py`](generator/site_builder.py) — Interactive GitHub Pages showcase exporter
-- [`tests/test_profiles.py`](tests/test_profiles.py) — Automated validation suite verifying all 70 profiles on every push & release
+- [`tests/test_profiles.py`](tests/test_profiles.py) & [`tests/test_hub.py`](tests/test_hub.py) — Automated validation suite verifying all 70 profiles and Hub installer across all 5 devices & both OSes
 - [`.github/workflows/release.yml`](.github/workflows/release.yml) — Automated CI/CD workflow that tests, builds, and attaches all 72 release assets whenever a `v*` tag is pushed
 
 ## License

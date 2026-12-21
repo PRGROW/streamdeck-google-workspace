@@ -17,10 +17,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -42,7 +42,7 @@ jobs:
           Get-ChildItem release_assets -File | Sort-Object Name | Format-Table Name, Length -AutoSize
 
       - name: Upload workflow artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: google-workspace-streamdeck-profiles
           path: release_assets/
@@ -72,7 +72,8 @@ jobs:
           ### Installation
           1. Download the `.streamDeckProfile` for your device & OS (or unzip the full Windows/macOS bundle).
           2. Double-click the `.streamDeckProfile` file to import it into **Elgato Stream Deck** (v7.3+).
-          3. **For Gmail & Calendar:** Enable keyboard shortcuts once in **Gmail Settings** and **Google Calendar Settings → General → Keyboard shortcuts**.
+          3. **Optional 1-Tap Workspace Hub:** Clone/download the repo and run `python install_hub.py --open` (then `python install_hub.py --wire-return --restart-streamdeck`) to auto-generate a hardware switcher Hub + 1-tap `Hub` return keys wired to your local Stream Deck profile UUIDs!
+          4. **For Gmail & Calendar:** Enable keyboard shortcuts once in **Gmail Settings** and **Google Calendar Settings → General → Keyboard shortcuts**.
           '@ -replace '__TAG__', $tag
 
           gh release view $tag 2>$null | Out-Null

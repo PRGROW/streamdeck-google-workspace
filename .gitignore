@@ -4,5 +4,6 @@ __pycache__/
 venv/
 dist/
 release_assets/
+hub_backups/
 .DS_Store
 Thumbs.db
