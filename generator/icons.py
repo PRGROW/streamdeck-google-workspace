@@ -40,6 +40,10 @@ COLORS = {
     "docs":    (59, 130, 246),   # Docs royal blue
     "slides":  (245, 158, 11),   # Slides warm amber
     "gmail":   (239, 68, 68),    # Gmail red
+    "cal":     (14, 165, 233),   # Calendar sky blue
+    "drive":   (16, 185, 129),   # Drive emerald teal
+    "meet":    (20, 184, 166),   # Meet teal
+    "hub":     (139, 92, 246),   # Hub violet
     "paste":   (245, 158, 11),   # Amber gold
     "blue":    (59, 130, 246),   # Bright blue
     "text":    (6, 182, 212),    # Cyan
@@ -204,6 +208,118 @@ def draw_glyph(draw, kind, accent):
         draw.polygon(pts, fill=tint(accent, 0.22), outline=ac)
         draw.line(pts + [pts[0]], fill=ac, width=4 * S)
         draw.line([(61 * S, 51 * S), (83 * S, 51 * S)], fill=fg, width=3 * S)
+
+    elif kind == "cal_event":
+        draw.rounded_rectangle([40 * S, 32 * S, 92 * S, 80 * S], radius=7 * S, outline=fg, width=3 * S)
+        draw.rectangle([40 * S, 32 * S, 92 * S, 45 * S], fill=ac)
+        draw.line([(53 * S, 26 * S), (53 * S, 37 * S)], fill=fg, width=4 * S)
+        draw.line([(79 * S, 26 * S), (79 * S, 37 * S)], fill=fg, width=4 * S)
+        draw_plus_badge(draw, 93, 74, ac, bg=dark)
+
+    elif kind == "cal_today":
+        draw.rounded_rectangle([44 * S, 34 * S, 100 * S, 84 * S], radius=7 * S, outline=ac, width=4 * S)
+        draw.rectangle([44 * S, 34 * S, 100 * S, 48 * S], fill=ac)
+        draw.ellipse([64 * S, 58 * S, 80 * S, 74 * S], fill=ac)
+
+    elif kind == "refresh":
+        draw.arc([46 * S, 32 * S, 98 * S, 84 * S], 35, 315, fill=ac, width=6 * S)
+        draw.polygon([(97 * S, 48 * S), (81 * S, 46 * S), (94 * S, 31 * S)], fill=fg)
+
+    elif kind == "gear":
+        draw.ellipse([58 * S, 44 * S, 86 * S, 72 * S], outline=fg, width=5 * S)
+        for i in range(8):
+            ang = math.radians(i * 45)
+            x1 = 72 + 19 * math.cos(ang)
+            y1 = 58 + 19 * math.sin(ang)
+            x2 = 72 + 27 * math.cos(ang)
+            y2 = 58 + 27 * math.sin(ang)
+            draw.line([(x1 * S, y1 * S), (x2 * S, y2 * S)], fill=ac, width=6 * S)
+
+    elif kind == "eye":
+        draw.arc([36 * S, 36 * S, 108 * S, 80 * S], 180, 360, fill=fg, width=4 * S)
+        draw.arc([36 * S, 36 * S, 108 * S, 80 * S], 0, 180, fill=fg, width=4 * S)
+        draw.ellipse([60 * S, 46 * S, 84 * S, 70 * S], fill=tint(accent, 0.35), outline=ac, width=4 * S)
+        draw.ellipse([68 * S, 54 * S, 76 * S, 62 * S], fill=fg)
+
+    elif kind == "info":
+        draw.ellipse([44 * S, 30 * S, 100 * S, 86 * S], fill=tint(accent, 0.20), outline=ac, width=4 * S)
+        draw_centered_text(draw, "i", cx * S, 58 * S, font(FONT_BOLD, 38), fg)
+
+    elif kind == "share":
+        draw.line([(54 * S, 58 * S), (88 * S, 40 * S)], fill=fg, width=4 * S)
+        draw.line([(54 * S, 58 * S), (88 * S, 76 * S)], fill=fg, width=4 * S)
+        for bx, by in [(52, 58), (90, 39), (90, 77)]:
+            draw.ellipse([(bx - 9) * S, (by - 9) * S, (bx + 9) * S, (by + 9) * S], fill=ac)
+
+    elif kind == "grid_view":
+        for gx in (44, 75):
+            for gy in (32, 61):
+                draw.rounded_rectangle([gx * S, gy * S, (gx + 24) * S, (gy + 23) * S], radius=5 * S, fill=tint(accent, 0.22), outline=ac, width=3 * S)
+
+    elif kind == "rename":
+        draw.rounded_rectangle([38 * S, 42 * S, 106 * S, 74 * S], radius=7 * S, outline=ac, width=4 * S)
+        draw_centered_text(draw, "Abc", 64 * S, 58 * S, font(FONT_BOLD, 20), fg)
+        draw.line([(92 * S, 47 * S), (92 * S, 69 * S)], fill=ac, width=4 * S)
+
+    elif kind == "people":
+        # Left person
+        draw.ellipse([46 * S, 34 * S, 66 * S, 54 * S], outline=ac, width=4 * S)
+        draw.arc([36 * S, 58 * S, 76 * S, 92 * S], 180, 360, fill=ac, width=4 * S)
+        # Right person
+        draw.ellipse([76 * S, 38 * S, 94 * S, 56 * S], outline=fg, width=4 * S)
+        draw.arc([68 * S, 60 * S, 104 * S, 90 * S], 180, 360, fill=fg, width=4 * S)
+
+    elif kind == "camera":
+        draw.rounded_rectangle([38 * S, 40 * S, 82 * S, 76 * S], radius=8 * S, fill=tint(accent, 0.22), outline=ac, width=4 * S)
+        pts = [(84 * S, 52 * S), (106 * S, 40 * S), (106 * S, 76 * S), (84 * S, 64 * S)]
+        draw.polygon(pts, fill=tint(accent, 0.28), outline=fg)
+        draw.line(pts + [pts[0]], fill=fg, width=3 * S)
+
+    elif kind == "meet_new":
+        draw.rounded_rectangle([36 * S, 40 * S, 78 * S, 74 * S], radius=7 * S, fill=tint(accent, 0.20), outline=ac, width=4 * S)
+        pts = [(80 * S, 51 * S), (98 * S, 42 * S), (98 * S, 72 * S), (80 * S, 63 * S)]
+        draw.line(pts + [pts[0]], fill=fg, width=3 * S)
+        draw_plus_badge(draw, 94, 75, ac, bg=dark)
+
+    elif kind == "hand":
+        draw.rounded_rectangle([54 * S, 54 * S, 90 * S, 84 * S], radius=10 * S, fill=tint(accent, 0.25), outline=ac, width=4 * S)
+        for fx, top in [(58, 34), (67, 28), (76, 30), (85, 38)]:
+            draw.line([(fx * S, top * S), (fx * S, 56 * S)], fill=fg, width=5 * S)
+        draw.line([(46 * S, 62 * S), (56 * S, 70 * S)], fill=fg, width=5 * S)
+
+    elif kind == "hangup":
+        draw.arc([38 * S, 46 * S, 106 * S, 94 * S], 200, 340, fill=ac, width=9 * S)
+        draw.rounded_rectangle([38 * S, 58 * S, 56 * S, 72 * S], radius=4 * S, fill=ac)
+        draw.rounded_rectangle([88 * S, 58 * S, 106 * S, 72 * S], radius=4 * S, fill=ac)
+
+    elif kind == "hub":
+        for gx, c in [(44, (34, 197, 94, 255)), (76, (59, 130, 246, 255))]:
+            draw.rounded_rectangle([gx * S, 32 * S, (gx + 24) * S, 56 * S], radius=6 * S, fill=c)
+        for gx, c in [(44, (245, 158, 11, 255)), (76, (239, 68, 68, 255))]:
+            draw.rounded_rectangle([gx * S, 62 * S, (gx + 24) * S, 86 * S], radius=6 * S, fill=c)
+
+    elif kind == "stardeck":
+        # Stylized star/cockpit chevron emblem
+        pts = [(72 * S, 26 * S), (98 * S, 82 * S), (72 * S, 68 * S), (46 * S, 82 * S)]
+        draw.polygon(pts, fill=tint(accent, 0.28), outline=ac)
+        draw.line(pts + [pts[0]], fill=ac, width=4 * S)
+        draw.line([(72 * S, 26 * S), (72 * S, 68 * S)], fill=fg, width=3 * S)
+
+    elif kind == "left_arrow":
+        draw_arrow(draw, 96, 58, 48, 58, ac, width=6, head=15)
+
+    elif kind == "right_arrow":
+        draw_arrow(draw, 48, 58, 96, 58, ac, width=6, head=15)
+
+    elif kind == "lock":
+        draw.arc([54 * S, 28 * S, 90 * S, 60 * S], 180, 360, fill=fg, width=5 * S)
+        draw.rounded_rectangle([46 * S, 48 * S, 98 * S, 84 * S], radius=7 * S, fill=tint(accent, 0.24), outline=ac, width=4 * S)
+        draw.ellipse([67 * S, 60 * S, 77 * S, 70 * S], fill=fg)
+
+    elif kind == "screenshot":
+        draw.rounded_rectangle([40 * S, 36 * S, 104 * S, 80 * S], radius=8 * S, outline=ac, width=4 * S)
+        draw.ellipse([60 * S, 46 * S, 84 * S, 70 * S], outline=fg, width=4 * S)
+        draw.rectangle([50 * S, 29 * S, 66 * S, 37 * S], fill=ac)
 
     # --- Edit / Clipboard / Search ---
     elif kind == "undo":

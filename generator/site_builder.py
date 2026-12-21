@@ -108,7 +108,11 @@ def build_site_assets(docs_dir: Path, icon_cache: Dict[Tuple[str, str, str], byt
             "note": (
                 "Requires Gmail Settings → See all settings → General → Keyboard shortcuts: ON."
                 if app_id == "gmail"
-                else "Works out of the box with native Google Workspace browser shortcuts — no plugins required."
+                else (
+                    "Requires Calendar Settings → General → Keyboard shortcuts → Enable keyboard shortcuts."
+                    if app_id == "calendar"
+                    else "Works out of the box with native Google Workspace browser shortcuts — no plugins required."
+                )
             ),
             "layouts": layouts_payload,
         }

@@ -72,20 +72,22 @@ KEY_TABLE = {
     "]":  (221, 0x1E, 93),
 
     # Navigation & special keys
-    "SPACE":  (32,  0x31, 32),
-    "ENTER":  (13,  0x24, 16777220),
-    "ESC":    (27,  0x35, 16777216),
-    "PGUP":   (33,  0x74, 16777238),
-    "PGDN":   (34,  0x79, 16777239),
-    "END":    (35,  0x77, 16777233),
-    "HOME":   (36,  0x73, 16777232),
-    "LEFT":   (37,  0x7B, 16777234),
-    "UP":     (38,  0x7E, 16777235),
-    "RIGHT":  (39,  0x7C, 16777236),
-    "DOWN":   (40,  0x7D, 16777237),
-    "F2":     (113, 0x78, 16777265),
-    "F5":     (116, 0x60, 16777268),
-    "F11":    (122, 0x67, 16777274),
+    "SPACE":     (32,  0x31, 32),
+    "ENTER":     (13,  0x24, 16777220),
+    "ESC":       (27,  0x35, 16777216),
+    "BACKSPACE": (8,   0x33, 16777219),
+    "DELETE":    (46,  0x75, 16777223),
+    "PGUP":      (33,  0x74, 16777238),
+    "PGDN":      (34,  0x79, 16777239),
+    "END":       (35,  0x77, 16777233),
+    "HOME":      (36,  0x73, 16777232),
+    "LEFT":      (37,  0x7B, 16777234),
+    "UP":        (38,  0x7E, 16777235),
+    "RIGHT":     (39,  0x7C, 16777236),
+    "DOWN":      (40,  0x7D, 16777237),
+    "F2":        (113, 0x78, 16777265),
+    "F5":        (116, 0x60, 16777268),
+    "F11":       (122, 0x67, 16777274),
 }
 
 
@@ -172,6 +174,7 @@ def format_combo_display(combo: str, os_name: str) -> str:
             out.append("Shift" if os_name == "windows" else "⇧")
     pretty_key = {
         "SPACE": "Space", "ENTER": "Enter", "ESC": "Esc",
+        "BACKSPACE": "Delete", "DELETE": "Del",
         "PGUP": "PgUp", "PGDN": "PgDn", "HOME": "Home", "END": "End",
         "UP": "↑", "DOWN": "↓", "LEFT": "←", "RIGHT": "→",
     }.get(key_token.upper(), key_token)

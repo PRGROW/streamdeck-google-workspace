@@ -67,7 +67,7 @@ def main():
                 gen_preview = (
                     not args.no_previews
                     and os_name == oses[0]
-                    and (device_id == "xl" or (app_id == "sheets" and device_id in ("mk2", "mini")))
+                    and (device_id == "xl" or (app_id == "sheets" and device_id in ("mk2", "plus", "mini")))
                 )
                 out_path = build_single_profile(
                     app_id=app_id,
@@ -80,9 +80,10 @@ def main():
                 built_by_os[os_name].append(out_path)
                 print(f"Built {out_path.relative_to(args.out_dir)} ({out_path.stat().st_size:,} bytes)")
 
-    if not args.no_previews and "sheets" in apps and "mk2" in devices and "mini" in devices:
-        # Remove extra mk2/mini pages > 1 created during showcase generation
+    if not args.no_previews and "sheets" in apps and "mk2" in devices and "plus" in devices and "mini" in devices:
         for extra in ASSETS_DIR.glob("sheets-mk2-page[23].png"):
+            extra.unlink(missing_ok=True)
+        for extra in ASSETS_DIR.glob("sheets-plus-page[234].png"):
             extra.unlink(missing_ok=True)
         for extra in ASSETS_DIR.glob("sheets-mini-page[234].png"):
             extra.unlink(missing_ok=True)

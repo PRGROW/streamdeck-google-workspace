@@ -38,7 +38,7 @@ class TestProfileGeneration(unittest.TestCase):
 
     def test_expected_count(self):
         self.assertEqual(len(self.built), len(APPS) * len(DEVICES) * len(OS_TARGETS))
-        self.assertEqual(len(self.built), 24)
+        self.assertEqual(len(self.built), 70)
 
     def test_all_profiles_valid_v3_structure(self):
         for (app_id, dev_id, os_name), zip_path in self.built.items():

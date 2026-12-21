@@ -27,6 +27,20 @@ DEVICES = {
         "cols": 5,
         "rows": 3,
     },
+    "plus": {
+        "name": "Plus",
+        "full_name": "Stream Deck +",
+        "model": "20GBD9901",
+        "cols": 4,
+        "rows": 2,
+    },
+    "neo": {
+        "name": "Neo",
+        "full_name": "Stream Deck Neo",
+        "model": "20GBJ9901",
+        "cols": 4,
+        "rows": 2,
+    },
     "mini": {
         "name": "Mini",
         "full_name": "Stream Deck Mini",
@@ -270,31 +284,39 @@ def build_single_profile(
 
 
 def render_multidevice_showcase(assets_dir: Path) -> Path:
-    """Create a side-by-side preview of Stream Deck MK.2 (5x3) and Mini (3x2) for Google Sheets."""
+    """Create a side-by-side preview of Stream Deck MK.2 (5x3), Plus/Neo (4x2), and Mini (3x2)."""
     mk2_path = assets_dir / "sheets-mk2-page1.png"
+    plus_path = assets_dir / "sheets-plus-page1.png"
     mini_path = assets_dir / "sheets-mini-page1.png"
     mk2 = Image.open(mk2_path).convert("RGBA")
+    plus = Image.open(plus_path).convert("RGBA")
     mini = Image.open(mini_path).convert("RGBA")
 
-    pad = 28
-    header_h = 46
-    total_w = mk2.width + mini.width + pad * 3
-    total_h = max(mk2.height, mini.height) + header_h + pad * 2
+    pad = 24
+    header_h = 42
+    right_w = max(plus.width, mini.width)
+    right_h = plus.height + mini.height + header_h + pad
+    total_w = mk2.width + right_w + pad * 3
+    total_h = max(mk2.height + header_h, right_h) + pad * 2
 
     canvas = Image.new("RGBA", (total_w, total_h), (10, 14, 18, 255))
     draw = ImageDraw.Draw(canvas)
-    title_font = font(FONT_BOLD, 6)  # FONT_BOLD is scaled by S=4 inside font(), so 6*4 = 24px
+    title_font = font(FONT_BOLD, 5.5)
 
-    draw_centered_text(draw, "Stream Deck MK.2 / Classic (5x3 — 3 Pages)", pad + mk2.width / 2, pad + 16, title_font, (236, 244, 250, 255))
-    draw_centered_text(draw, "Stream Deck Mini (3x2 — 4 Pages)", pad * 2 + mk2.width + mini.width / 2, pad + 16, title_font, (236, 244, 250, 255))
+    draw_centered_text(draw, "Stream Deck MK.2 (5x3)", pad + mk2.width / 2, pad + 14, title_font, (236, 244, 250, 255))
+    mk2_y = pad + header_h + max(0, (right_h - header_h - mk2.height) // 2)
+    canvas.paste(mk2, (pad, mk2_y))
 
-    canvas.paste(mk2, (pad, pad + header_h))
-    mini_y = pad + header_h + (mk2.height - mini.height) // 2
-    canvas.paste(mini, (pad * 2 + mk2.width, mini_y))
+    rx = pad * 2 + mk2.width
+    draw_centered_text(draw, "Stream Deck + / Neo (4x2)", rx + right_w / 2, pad + 14, title_font, (236, 244, 250, 255))
+    canvas.paste(plus, (rx + (right_w - plus.width) // 2, pad + header_h))
+
+    mini_top = pad + header_h + plus.height + pad
+    draw_centered_text(draw, "Stream Deck Mini (3x2)", rx + right_w / 2, mini_top + 14, title_font, (236, 244, 250, 255))
+    canvas.paste(mini, (rx + (right_w - mini.width) // 2, mini_top + header_h))
 
     out = assets_dir / "multi-device-preview.png"
     canvas.save(out, optimize=True)
-    # Remove intermediate mk2/mini individual sheets so assets/ stays super clean
-    mk2_path.unlink(missing_ok=True)
-    mini_path.unlink(missing_ok=True)
+    for p in (mk2_path, plus_path, mini_path):
+        p.unlink(missing_ok=True)
     return out

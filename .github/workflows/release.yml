@@ -61,18 +61,18 @@ jobs:
           $notes = @'
           ## Google Workspace Stream Deck Pack (__TAG__)
 
-          Free, open-source Elgato Stream Deck profiles with custom 144x144 dark-glass icons for **Google Sheets**, **Google Docs**, **Google Slides**, and **Gmail**.
+          Free, open-source Elgato Stream Deck profiles with custom 144x144 dark-glass icons for **Google Sheets**, **Google Docs**, **Google Slides**, **Gmail**, **Google Calendar**, **Google Drive**, and **Google Meet**.
 
-          ### Included in this release (24 profiles + 2 full OS packs)
+          ### Included in this release (70 profiles + 2 full OS packs)
           - **Quick download bundles:**
-            - `Google-Workspace-StreamDeck-Windows.zip` — all 12 Windows profiles (XL, MK.2, Mini)
-            - `Google-Workspace-StreamDeck-macOS.zip` — all 12 macOS profiles (XL, MK.2, Mini)
-          - **Individual `.streamDeckProfile` files:** Pick any specific app, device (`XL`, `MK2`, or `Mini`), and OS (`Windows` or `macOS`) directly below.
+            - `Google-Workspace-StreamDeck-Windows.zip` — all 35 Windows profiles (XL, MK.2, +, Neo, Mini)
+            - `Google-Workspace-StreamDeck-macOS.zip` — all 35 macOS profiles (XL, MK.2, +, Neo, Mini)
+          - **Individual `.streamDeckProfile` files:** Pick any specific app, device (`XL`, `MK2`, `Plus`, `Neo`, or `Mini`), and OS (`Windows` or `macOS`) directly below.
 
           ### Installation
           1. Download the `.streamDeckProfile` for your device & OS (or unzip the full Windows/macOS bundle).
           2. Double-click the `.streamDeckProfile` file to import it into **Elgato Stream Deck** (v7.3+).
-          3. **For Gmail:** Enable keyboard shortcuts once in **Gmail → Settings → See all settings → General → Keyboard shortcuts on → Save Changes**.
+          3. **For Gmail & Calendar:** Enable keyboard shortcuts once in **Gmail Settings** and **Google Calendar Settings → General → Keyboard shortcuts**.
           '@ -replace '__TAG__', $tag
 
           gh release view $tag 2>$null | Out-Null
@@ -80,7 +80,7 @@ jobs:
             gh release upload $tag @assets --clobber
           } else {
             gh release create $tag @assets `
-              --title "$tag — Google Workspace Stream Deck Pack (XL, MK.2, Mini · Win & macOS)" `
+              --title "$tag — Google Workspace Stream Deck Pack (7 Apps · XL, MK.2, +, Neo, Mini · Win & macOS)" `
               --notes $notes `
               --latest
           }
