@@ -1,58 +1,100 @@
-# Google Sheets XL — Elgato Stream Deck XL Profile
+# Google Workspace — Elgato Stream Deck Profile Pack
 
-A free, open-source **2-page (64-key)** productivity profile for **Google Sheets on Windows** designed for the **Elgato Stream Deck XL** (32-key, 8×4 grid), complete with custom dark-glass 144×144 icons and a Python build script so you can tweak any shortcut, color, or formula and rebuild your own `.streamDeckProfile`.
+[![Build & Release](https://github.com/PRGROW/streamdeck-google-sheets-xl/actions/workflows/release.yml/badge.svg)](https://github.com/PRGROW/streamdeck-google-sheets-xl/actions/workflows/release.yml)
+[![Latest Release](https://img.shields.io/github/v/release/PRGROW/streamdeck-google-sheets-xl?color=22c55e)](https://github.com/PRGROW/streamdeck-google-sheets-xl/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Preview
+A free, open-source **Google Workspace** profile suite for **Elgato Stream Deck** featuring **191 custom 144×144 dark-glass icons** across **4 apps**, **3 Stream Deck sizes**, and **both Windows & macOS** — plus a modular Python generator so you can customize any key, formula, snippet, or color and rebuild in seconds.
 
-### Page 1 — Essentials
-![Page 1: Essentials](assets/page1-essentials.png)
+## What's Included (24 Profiles)
 
-### Page 2 — Borders & Tools
-![Page 2: Borders & Tools](assets/page2-borders-tools.png)
+| App | Stream Deck XL (8×4) | Stream Deck MK.2 / Classic (5×3) | Stream Deck Mini (3×2) | OS Support |
+| --- | --- | --- | --- | --- |
+| **Google Sheets** | 2 pages (64 keys) | 3 pages (45 keys) | 4 pages (24 keys) | Windows & macOS |
+| **Google Docs** | 2 pages (64 keys) | 3 pages (45 keys) | 4 pages (24 keys) | Windows & macOS |
+| **Google Slides** | 2 pages (64 keys) | 3 pages (45 keys) | 4 pages (24 keys) | Windows & macOS |
+| **Gmail** | 2 pages (64 keys) | 3 pages (45 keys) | 4 pages (24 keys) | Windows & macOS |
 
-## Requirements
+## Quick Install
 
-- **Hardware:** Elgato Stream Deck XL (`20GAT9901`)
-- **Software:** Elgato Stream Deck **v7.3 or later** on **Windows**
-- **Browser:** Chrome, Edge, Brave, or Firefox with Google Sheets open (uses standard Windows Google Sheets shortcuts — no extra plugins or spreadsheet settings required)
+1. Open the **[Latest Release](https://github.com/PRGROW/streamdeck-google-sheets-xl/releases/latest)**.
+2. Either download a **full OS pack** (`Google-Workspace-StreamDeck-Windows.zip` or `Google-Workspace-StreamDeck-macOS.zip`) or pick any individual **`.streamDeckProfile`** file for your device (`XL`, `MK2`, or `Mini`) and OS (`Windows` or `macOS`).
+3. Double-click the `.streamDeckProfile` file (or go to **Stream Deck → Settings → Profiles → Import**) and confirm the prompt.
+4. **Gmail one-time setup:** Turn on Gmail shortcuts under **Gmail → Settings (⚙️) → See all settings → General → Keyboard shortcuts on → Save Changes**.
 
-## Installation
+> **Requirements:** Elgato Stream Deck software **v7.3 or later** (Stream Deck XL `20GAT9901`, MK.2 / Classic `20GBA9901`, or Mini `20GAI9901`). All profiles use native Google Workspace browser shortcuts — no third-party Stream Deck plugins required.
 
-1. Download **`Google Sheets XL.streamDeckProfile`** from the [latest Release](https://github.com/PRGROW/streamdeck-google-sheets-xl/releases/latest) (or directly from [`dist/Google Sheets XL.streamDeckProfile`](dist/Google%20Sheets%20XL.streamDeckProfile)).
-2. Double-click the `.streamDeckProfile` file (or open **Stream Deck → Settings → Profiles → Import**).
-3. Confirm the import prompt in the Elgato Stream Deck app.
-4. Select **Google Sheets XL** on your Stream Deck XL — use **`Tools →`** / **`← Main`** in the bottom-right corner to switch between Page 1 and Page 2.
+---
 
-## Shortcut Reference
+## Visual Previews
 
-### Page 1 — Essentials
+### Multi-Device Layouts (MK.2 & Mini)
+![Stream Deck MK.2 and Mini Layouts](assets/multi-device-preview.png)
 
-| Row | Key 1 | Key 2 | Key 3 | Key 4 | Key 5 | Key 6 | Key 7 | Key 8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **1** | **New Sheet**<br>`sheets.new` | **Sheets Home**<br>`docs.google.com/spreadsheets` | **Undo**<br>`Ctrl+Z` | **Redo**<br>`Ctrl+Y` | **Paste Values**<br>`Ctrl+Shift+V` | **Paste Format**<br>`Ctrl+Alt+V` | **Find & Repl**<br>`Ctrl+H` | **Menu Search**<br>`Alt+/` |
-| **2** | **Bold**<br>`Ctrl+B` | **Italic**<br>`Ctrl+I` | **Underline**<br>`Ctrl+U` | **Strike**<br>`Alt+Shift+5` | **Currency**<br>`Ctrl+Shift+4` | **Percent**<br>`Ctrl+Shift+5` | **Decimal**<br>`Ctrl+Shift+1` | **Clear Fmt**<br>`Ctrl+\` |
-| **3** | **Align Left**<br>`Ctrl+Shift+L` | **Center**<br>`Ctrl+Shift+E` | **Align Right**<br>`Ctrl+Shift+R` | **Fill Down**<br>`Ctrl+D` | **Fill Right**<br>`Ctrl+R` | **Insert Date**<br>`Ctrl+;` | **Formulas**<br>``Ctrl+` `` | **Insert Link**<br>`Ctrl+K` |
-| **4** | **Select Row**<br>`Shift+Space` | **Select Col**<br>`Ctrl+Space` | **Insert R/C**<br>`Ctrl+Alt+Shift+=` | **Delete R/C**<br>`Ctrl+Alt+-` | **Comment**<br>`Ctrl+Alt+M` | **Prev Tab**<br>`Alt+Up` | **Next Tab**<br>`Alt+Down` | **Tools →**<br>Next Page |
+### Google Sheets XL
+**Page 1 — Essentials**
+![Google Sheets XL Page 1](assets/sheets-xl-page1.png)
 
-### Page 2 — Borders & Tools
+**Page 2 — Borders & Tools**
+![Google Sheets XL Page 2](assets/sheets-xl-page2.png)
 
-| Row | Key 1 | Key 2 | Key 3 | Key 4 | Key 5 | Key 6 | Key 7 | Key 8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **1** | **Outer Bdr**<br>`Alt+Shift+7` | **Top Border**<br>`Alt+Shift+1` | **Bottom Bdr**<br>`Alt+Shift+3` | **Left Border**<br>`Alt+Shift+4` | **Right Bdr**<br>`Alt+Shift+2` | **Clear Bdr**<br>`Alt+Shift+6` | **Fmt Date**<br>`Ctrl+Shift+3` | **Fmt Time**<br>`Ctrl+Shift+2` |
-| **2** | **Hide Row**<br>`Ctrl+Alt+9` | **Hide Col**<br>`Ctrl+Alt+0` | **Insert Note**<br>`Shift+F2` | **Comments**<br>`Ctrl+Alt+Shift+A` | **Filter Menu**<br>`Ctrl+Alt+R` | **Insert Time**<br>`Ctrl+Shift+;` | **Date & Time**<br>`Ctrl+Alt+Shift+;` | **Fill Range**<br>`Ctrl+Enter` |
-| **3** | **New Tab**<br>`Shift+F11` | **All Tabs**<br>`Alt+Shift+K` | **Prev Tab**<br>`Alt+Up` | **Next Tab**<br>`Alt+Down` | **Top of Sheet**<br>`Ctrl+Home` | **End of Data**<br>`Ctrl+End` | **Find**<br>`Ctrl+F` | **Shortcuts**<br>`Ctrl+/` |
-| **4** | **SUM**<br>Types `=SUM(` | **AVERAGE**<br>Types `=AVERAGE(` | **XLOOKUP**<br>Types `=XLOOKUP(` | **IF**<br>Types `=IF(` | **COUNTIF**<br>Types `=COUNTIF(` | **SUMIF**<br>Types `=SUMIF(` | **Print**<br>`Ctrl+P` | **← Main**<br>Previous Page |
+### Google Docs XL
+**Page 1 — Essentials**
+![Google Docs XL Page 1](assets/docs-xl-page1.png)
 
-## Customizing & Rebuilding
+**Page 2 — Structure & Tools**
+![Google Docs XL Page 2](assets/docs-xl-page2.png)
 
-Every icon and key binding is generated by [`build_profile.py`](build_profile.py) using Pillow. To customize keys, formulas, URLs, or category colors:
+### Google Slides XL
+**Page 1 — Essentials**
+![Google Slides XL Page 1](assets/slides-xl-page1.png)
+
+**Page 2 — Arrange & Present**
+![Google Slides XL Page 2](assets/slides-xl-page2.png)
+
+### Gmail XL
+**Page 1 — Inbox & Triage**
+![Gmail XL Page 1](assets/gmail-xl-page1.png)
+
+**Page 2 — Compose & Views**
+![Gmail XL Page 2](assets/gmail-xl-page2.png)
+
+---
+
+## Highlights by App
+
+- **Google Sheets:** One-tap `sheets.new`, Paste Values / Paste Format, Currency / Percent / Decimal formatting (macOS-safe `Ctrl+Shift+1..5` bindings included), all border controls, row/column insert/delete/hide, tab switching, filter menu, timestamps, and instant formula starters (`=SUM(`, `=AVERAGE(`, `=XLOOKUP(`, `=IF(`, `=COUNTIF(`, `=SUMIF(`).
+- **Google Docs:** `docs.new`, Paste Plain Text, Copy/Paste Formatting, Headings 1–6 + Normal, Bullets / Numbered / Checklist, Word Count, Voice Typing, Footnotes, Page Break, Indent/Outdent, Zoom, and quick text snippets (`TODO:`, `NOTE:`, checkmark, arrow, em dash, divider).
+- **Google Slides:** `slides.new`, New / Duplicate Slide, Present from Current or Start, Exit Show, Speaker Notes, Group / Ungroup, Bring Forward / Send Backward / To Front / To Back, Zoom, and full text formatting.
+- **Gmail:** Compose, Send, Reply, Reply All, Forward, Archive, Delete, Snooze, Star, Mark Read/Unread, Spam, Mute, Label, Move To, CC/BCC, one-click Inbox/Starred/Snoozed/Sent/Drafts/All Mail views, and search operator snippets (`has:attachment `, `is:unread `, `from:`).
+
+---
+
+## Customizing & Building from Source
+
+Every icon and `.streamDeckProfile` archive is built programmatically with Python and Pillow:
 
 ```bash
 pip install -r requirements.txt
+
+# Build all 24 profiles, preview sheets, and Windows/macOS bundles
 python build_profile.py
+
+# Or build a single profile
+python build_profile.py --app docs --device mk2 --os macos
+
+# Run automated structural & hotkey validation tests
+python -m unittest discover -s tests -v
 ```
 
-This regenerates `dist/Google Sheets XL.streamDeckProfile` and updates both preview sheets in `assets/`.
+### Project Layout
+- [`build_profile.py`](build_profile.py) — CLI entry point & OS ZIP bundler
+- [`generator/apps.py`](generator/apps.py) — Declarative key catalogs & XL / MK.2 / Mini page layouts for Sheets, Docs, Slides, and Gmail
+- [`generator/keycodes.py`](generator/keycodes.py) — Windows Win32 `VK_*` & macOS Carbon `kVK_*` hotkey encoder
+- [`generator/icons.py`](generator/icons.py) — 4× supersampled 144×144 dark-glass icon renderer
+- [`generator/profile_builder.py`](generator/profile_builder.py) — Stream Deck v3 `.streamDeckProfile` packager
+- [`tests/test_profiles.py`](tests/test_profiles.py) — Automated validation suite run on every push and release
+- [`.github/workflows/release.yml`](.github/workflows/release.yml) — Automated CI/CD workflow that tests, builds, and attaches all 26 release assets whenever a `v*` tag is pushed
 
 ## License
 
