@@ -118,4 +118,14 @@ python -m unittest discover -s tests -v
 
 ## License
 
+## More Local-First Tools from PRGROW
+
+Explore the full [PRGROW Software Suite](https://prgrow.github.io/prgrow-marketplace-docs/) at [github.com/PRGROW](https://github.com/PRGROW):
+
+- **Want automatic browser-tab switching?** Install **[WorkspaceDeck](https://github.com/PRGROW/workspacedeck)** (Free, MIT) to automatically flip your Stream Deck across Sheets, Docs, Slides, Gmail, Calendar, Drive & Meet without browser extensions.
+- **Need Microsoft 365 / Excel power shortcuts?** Check out **[OfficeDeck Pro](https://prgrow.github.io/prgrow-marketplace-docs/officedeck-pro/)** plus **[CallDeck](https://prgrow.github.io/calldeck/)** (Free universal mic mute & meeting controller).
+- **Windows 11 Productivity Suite (7-Day Free Trials):** **[ClipVault](https://prgrow.github.io/prgrow-marketplace-docs/clipvault/)** (searchable persistent clipboard & snippets) · **[SnapDesk](https://prgrow.github.io/prgrow-marketplace-docs/snapdesk/)** (multi-monitor window layouts) · **[DeskSwitch](https://prgrow.github.io/prgrow-marketplace-docs/deskswitch/)** · **[MixTray](https://prgrow.github.io/prgrow-marketplace-docs/mixtray/)** · **[VitalsBar](https://prgrow.github.io/prgrow-marketplace-docs/vitalsbar/)**.
+
+## License
+
 MIT — see [LICENSE](LICENSE).
